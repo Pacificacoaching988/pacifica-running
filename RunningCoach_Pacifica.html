@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pacifica Coaching — Séances Running</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#e63946;
+    --red-dark:#b3232f;
+    --bg:#0d0d0d;
+    --panel:#161616;
+    --card:#1a1a1a;
+    --border:#2a2a2a;
+    --text:#f2f2f2;
+    --muted:#9a9a9a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    padding-bottom:60px;
+  }
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 40px;
+    border-bottom:2px solid var(--red);
+    background:#0a0a0a;
+  }
+  .logo-wrap{display:flex;align-items:center;gap:14px;}
+  .logo-box{
+    width:46px;height:46px;background:var(--red);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;
+  }
+  .logo-text .title{
+    font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;line-height:1;
+  }
+  .logo-text .subtitle{
+    font-size:11px;letter-spacing:3px;color:var(--muted);margin-top:2px;
+  }
+  .header-btn{
+    border:1px solid var(--red);color:var(--red);background:transparent;
+    padding:10px 18px;border-radius:6px;font-size:12px;letter-spacing:2px;
+    font-weight:700;cursor:pointer;text-decoration:none;
+  }
+  .container{max-width:1100px;margin:30px auto;padding:0 20px;}
+
+  .objectif-box{
+    border:1px solid var(--red);border-radius:10px;padding:24px 28px;background:#120909;
+    margin-bottom:24px;
+  }
+  .objectif-title{
+    color:var(--red);font-size:13px;letter-spacing:3px;font-weight:700;
+    display:flex;align-items:center;gap:8px;margin-bottom:18px;
+  }
+  .objectif-title::before{content:"●";font-size:12px;}
+  .objectif-fields{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:18px;}
+  .field-group label{
+    display:block;font-size:11px;letter-spacing:2px;color:var(--muted);margin-bottom:8px;
+  }
+  .field-row{display:flex;align-items:center;gap:10px;}
+  .field-row input{
+    background:#0a0a0a;border:1px solid var(--border);border-radius:6px;
+    color:#fff;font-family:'Bebas Neue',sans-serif;font-size:24px;
+    padding:10px 14px;width:110px;text-align:center;
+  }
+  .field-row span{color:var(--muted);font-size:13px;}
+  .apply-btn{
+    width:100%;background:var(--red);border:none;color:#fff;
+    padding:14px;border-radius:6px;font-weight:700;font-size:13px;
+    letter-spacing:2px;cursor:pointer;transition:background .15s;
+  }
+  .apply-btn:hover{background:var(--red-dark);}
+  .tip{
+    margin-top:14px;padding-top:14px;border-top:1px solid var(--border);
+    font-size:12.5px;color:var(--muted);
+  }
+
+  .search-box{
+    background:var(--panel);border:1px solid var(--border);border-radius:8px;
+    padding:14px 18px;margin-bottom:18px;
+  }
+  .search-box input{
+    width:100%;background:transparent;border:none;color:#fff;font-size:14px;outline:none;
+  }
+  .search-box input::placeholder{color:var(--muted);}
+
+  .filter-label{font-size:11px;letter-spacing:2px;color:var(--muted);margin:14px 0 8px;}
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px;}
+  .pill{
+    border:1px solid var(--border);background:var(--panel);color:var(--muted);
+    padding:9px 16px;border-radius:20px;font-size:12.5px;font-weight:500;
+    cursor:pointer;transition:.15s;white-space:nowrap;
+  }
+  .pill:hover{border-color:var(--red);color:#fff;}
+  .pill.active{background:var(--red);border-color:var(--red);color:#fff;}
+  .pill.active.type-color{color:#0d0d0d;}
+
+  .results-row{
+    display:flex;justify-content:space-between;align-items:center;
+    margin:22px 0 14px;font-size:13px;color:var(--muted);
+  }
+  .results-row select{
+    background:var(--panel);border:1px solid var(--border);color:#fff;
+    border-radius:6px;padding:8px 12px;font-size:12.5px;
+  }
+
+  .session-card{
+    background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:20px 22px;margin-bottom:14px;display:flex;gap:16px;align-items:flex-start;
+  }
+  .session-icon{
+    width:46px;height:46px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .session-main{flex:1;}
+  .session-title{font-size:17px;font-weight:700;margin-bottom:4px;}
+  .session-desc{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.5;}
+  .session-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+  .tag{
+    font-size:11px;font-weight:700;letter-spacing:1px;border-radius:5px;
+    padding:5px 10px;display:flex;align-items:center;gap:5px;
+  }
+  .tag-duration{background:#262626;color:#cfcfcf;}
+  .tag-type{}
+  .stats-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .stat{
+    font-size:12.5px;font-weight:700;border-radius:5px;padding:6px 12px;
+  }
+  .stat-allure{background:#3a1d20;color:#ff8b94;}
+  .stat-fc{background:#1d2f3a;color:#8ec9ff;}
+  .stat-pct{background:#222;color:#bdbdbd;font-weight:500;}
+
+  .no-results{
+    text-align:center;color:var(--muted);padding:50px 0;font-size:14px;
+  }
+
+  @media(max-width:600px){
+    header{padding:16px 20px;}
+    .objectif-fields{gap:20px;}
+    .session-card{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <div class="logo-box">P</div>
+    <div class="logo-text">
+      <div class="title">PACIFICA</div>
+      <div class="subtitle">ONLINE COACHING</div>
+    </div>
+  </div>
+  <a class="header-btn" href="#">RECETTES PROTÉINÉES</a>
+</header>
+
+<div class="container">
+
+  <div class="objectif-box">
+    <div class="objectif-title">OBJECTIF ALLURES</div>
+    <div class="objectif-fields">
+      <div class="field-group">
+        <label>VMA (VITESSE MAXI AÉROBIE)</label>
+        <div class="field-row">
+          <input type="number" id="vmaInput" value="15" step="0.1" min="8" max="25">
+          <span>km/h</span>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>FCM (FRÉQUENCE CARDIAQUE MAX)</label>
+        <div class="field-row">
+          <input type="number" id="fcmInput" value="185" step="1" min="140" max="220">
+          <span>bpm</span>
+        </div>
+      </div>
+    </div>
+    <button class="apply-btn" onclick="render()">↻ APPLIQUER MES ALLURES</button>
+    <div class="tip">
+      💡 Renseigne ta VMA (test demi-cooper / VAMEVAL) et ta FCM mesurée. Les allures et zones cardio de chaque séance s'ajustent automatiquement.
+    </div>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="🔍 Recherche : seuil, fractionné, côtes, sortie longue...">
+  </div>
+
+  <div class="filter-label">DURÉE DE LA SÉANCE</div>
+  <div class="pills" id="durationPills"></div>
+
+  <div class="filter-label">TYPE DE SÉANCE</div>
+  <div class="pills" id="typePills"></div>
+
+  <div class="results-row">
+    <span id="resultsCount">0 séances trouvées</span>
+    <select id="sortSelect">
+      <option value="default">Par défaut</option>
+      <option value="duration">Durée croissante</option>
+      <option value="intensity">Intensité croissante</option>
+      <option value="intensity-desc">Intensité décroissante</option>
+    </select>
+  </div>
+
+  <div id="sessionList"></div>
+  <div class="no-results" id="noResults" style="display:none;">Aucune séance ne correspond à ta recherche.</div>
+
+</div>
+
+<script>
+const TYPES = {
+  recup:     {label:"Récupération",        emoji:"🟢", color:"#86efac", vma:[60,68],  fcm:[60,68]},
+  endurance: {label:"Endurance Fondamentale", emoji:"🔵", color:"#7dd3fc", vma:[70,76], fcm:[70,77]},
+  longue:    {label:"Sortie Longue",       emoji:"🏞️", color:"#6ee7b7", vma:[68,75],  fcm:[68,76]},
+  tempo:     {label:"Tempo",               emoji:"🟠", color:"#fdba74", vma:[80,86],  fcm:[80,87]},
+  seuil:     {label:"Seuil",               emoji:"🔺", color:"#fca5a5", vma:[85,92],  fcm:[85,92]},
+  fractionne:{label:"Fractionné Long",     emoji:"⚡", color:"#fde047", vma:[90,97],  fcm:[88,95]},
+  vma:       {label:"VMA",                 emoji:"🔥", color:"#f87171", vma:[100,112],fcm:[92,99]},
+  cotes:     {label:"Côtes",               emoji:"⛰️", color:"#c4b5fd", vma:[95,118], fcm:[88,98]},
+};
+
+const SESSIONS = [
+  // RÉCUPÉRATION
+  {title:"Footing Récup Express", type:"recup", duration:30, desc:"25' footing très souple en aisance respiratoire totale + 5' marche."},
+  {title:"Décrassage Post-Séance", type:"recup", duration:30, desc:"20' footing très lent + 10' mobilité et étirements."},
+  {title:"Footing Récup Nature", type:"recup", duration:60, desc:"50' footing très souple à allure conversation + 10' étirements."},
+  {title:"Sortie Décontraction", type:"recup", duration:60, desc:"45' footing souple + 6x30\" accélérations très faciles + 10' retour au calme."},
+  {title:"Longue Récup Active", type:"recup", duration:90, desc:"75' footing très souple sur terrain plat + 15' marche et étirements."},
+  {title:"Sortie Régénération", type:"recup", duration:90, desc:"80' footing facile en alternant marche/footing selon sensations + mobilité."},
+
+  // ENDURANCE FONDAMENTALE
+  {title:"Footing EF Matinal", type:"endurance", duration:30, desc:"30' continu en endurance fondamentale, allure conversationnelle."},
+  {title:"EF + Gammes", type:"endurance", duration:30, desc:"20' EF + 6x80m gammes athlétiques (montées de genoux, talons-fesses) + 5' retour au calme."},
+  {title:"Sortie EF Classique", type:"endurance", duration:60, desc:"60' continu en endurance fondamentale sur terrain varié."},
+  {title:"EF + Lignes Droites", type:"endurance", duration:60, desc:"50' EF + 6x100m accélérations progressives + 5' retour au calme."},
+  {title:"Sortie EF Longue", type:"endurance", duration:90, desc:"90' continu en endurance fondamentale, hydratation toutes les 20 minutes."},
+  {title:"EF Vallonnée", type:"endurance", duration:90, desc:"85' EF sur parcours vallonné, gestion de l'effort en montée + 5' retour au calme."},
+
+  // SORTIE LONGUE
+  {title:"Sortie Longue Découverte", type:"longue", duration:30, desc:"30' en endurance, allure très contrôlée — pose des bases d'une sortie longue."},
+  {title:"Test Allure Longue", type:"longue", duration:30, desc:"30' à allure sortie longue cible, sensations à noter pour ajuster la suite."},
+  {title:"Sortie Longue Standard", type:"longue", duration:60, desc:"60' continu à allure sortie longue, ravitaillement à mi-parcours."},
+  {title:"Longue Progressive", type:"longue", duration:60, desc:"60' avec les 20 dernières minutes en endurance soutenue (haut de fourchette)."},
+  {title:"Sortie Longue Référence", type:"longue", duration:90, desc:"90' continu à allure sortie longue, focus gestion de l'allure et hydratation."},
+  {title:"Longue + Finish", type:"longue", duration:90, desc:"80' à allure sortie longue + 10' finale en endurance soutenue."},
+
+  // TEMPO
+  {title:"Tempo Court", type:"tempo", duration:30, desc:"10' échauffement EF + 15' continu en tempo + 5' retour au calme."},
+  {title:"Tempo Progressif", type:"tempo", duration:30, desc:"5' échauffement + 20' tempo progressif (départ doux, fin soutenue) + 5' retour au calme."},
+  {title:"Tempo Médian", type:"tempo", duration:60, desc:"15' échauffement EF + 30' continu en tempo + 15' retour au calme."},
+  {title:"Tempo en Blocs", type:"tempo", duration:60, desc:"10' échauffement + 3x10' tempo (récup 2' trot) + 10' retour au calme."},
+  {title:"Tempo Long", type:"tempo", duration:90, desc:"20' échauffement + 50' continu en tempo + 20' retour au calme."},
+  {title:"Tempo + Sortie", type:"tempo", duration:90, desc:"15' échauffement + 40' tempo + 25' EF retour au calme."},
+
+  // SEUIL
+  {title:"Seuil Court", type:"seuil", duration:30, desc:"10' échauffement + 2x8' au seuil (récup 2') + 5' retour au calme."},
+  {title:"Seuil Continu Express", type:"seuil", duration:30, desc:"8' échauffement + 15' continu au seuil + 7' retour au calme."},
+  {title:"Seuil Classique", type:"seuil", duration:60, desc:"15' échauffement + 3x10' au seuil (récup 2') + 10' retour au calme."},
+  {title:"Seuil Progressif", type:"seuil", duration:60, desc:"15' échauffement + 25' continu au seuil + 20' retour au calme."},
+  {title:"Seuil Long", type:"seuil", duration:90, desc:"20' échauffement + 4x10' au seuil (récup 2') + 15' retour au calme."},
+  {title:"Double Seuil", type:"seuil", duration:90, desc:"15' échauffement + 2x15' au seuil (récup 3') + 15' EF retour au calme."},
+
+  // FRACTIONNÉ LONG
+  {title:"Fractionné 2' Court", type:"fractionne", duration:30, desc:"8' échauffement + 5x2' à 95% VMA (récup 1') + 7' retour au calme."},
+  {title:"Pyramide Courte", type:"fractionne", duration:30, desc:"8' échauffement + 1'-2'-3'-2'-1' à 92-95% VMA (récup égale au temps d'effort) + 5' retour au calme."},
+  {title:"Fractionné 3' Classique", type:"fractionne", duration:60, desc:"15' échauffement + 6x3' à 92% VMA (récup 1'30) + 10' retour au calme."},
+  {title:"Fractionné 1000m", type:"fractionne", duration:60, desc:"15' échauffement + 6x1000m à 95% VMA (récup 2') + 10' retour au calme."},
+  {title:"Fractionné Long Volume", type:"fractionne", duration:90, desc:"20' échauffement + 8x3' à 92% VMA (récup 1'30) + 15' retour au calme."},
+  {title:"Double Bloc Fractionné", type:"fractionne", duration:90, desc:"15' échauffement + 2x(4x2' à 95% VMA / récup 1') récup 3' entre blocs + 15' retour au calme."},
+
+  // VMA
+  {title:"VMA 30/30", type:"vma", duration:30, desc:"10' échauffement + 12x30\" à 105% VMA (récup 30\" trot) + 5' retour au calme."},
+  {title:"VMA 200m", type:"vma", duration:30, desc:"10' échauffement + 10x200m à 110% VMA (récup 1' trot) + 5' retour au calme."},
+  {title:"VMA Pyramidale", type:"vma", duration:60, desc:"15' échauffement + (30\"-1'-1'30-1'-30\" à 100-108% VMA, récup égale) x2 + 15' retour au calme."},
+  {title:"VMA 400m", type:"vma", duration:60, desc:"15' échauffement + 10x400m à 105% VMA (récup 1'30) + 15' retour au calme."},
+  {title:"VMA Volume Élevé", type:"vma", duration:90, desc:"20' échauffement + 2x(8x30\"/30\" à 105% VMA), récup 3' entre blocs + 20' retour au calme."},
+  {title:"VMA + Endurance", type:"vma", duration:90, desc:"15' échauffement + 12x400m à 105% VMA (récup 1') + 20' EF retour au calme."},
+
+  // CÔTES
+  {title:"Côtes Courtes", type:"cotes", duration:30, desc:"10' échauffement + 8x30\" en côte forte allure VMA (récup descente trot) + 5' retour au calme."},
+  {title:"Côtes Découverte", type:"cotes", duration:30, desc:"10' échauffement + 6x20\" côte (récup complète) + 5' retour au calme."},
+  {title:"Côtes Moyennes", type:"cotes", duration:60, desc:"15' échauffement + 10x1' en côte à allure seuil/VMA (récup descente) + 15' retour au calme."},
+  {title:"Côtes Pyramide", type:"cotes", duration:60, desc:"15' échauffement + 30\"-45\"-1'-1'15-1'-45\"-30\" en côte (récup descente) + 15' retour au calme."},
+  {title:"Côtes Volume", type:"cotes", duration:90, desc:"20' échauffement + 12x1' en côte (récup descente trot) + 20' retour au calme."},
+  {title:"Côtes + Sortie", type:"cotes", duration:90, desc:"15' échauffement + 8x1'30 en côte (récup descente) + 25' EF retour au calme."},
+];
+
+// state
+let activeDuration = "all";
+let activeType = "all";
+
+// build pills
+const durationPills = document.getElementById("durationPills");
+const durations = [{key:"all", label:`Toutes (${SESSIONS.length})`}, {key:30, label:"30 min"}, {key:60, label:"60 min"}, {key:90, label:"90 min"}];
+durations.forEach(d=>{
+  const p = document.createElement("div");
+  p.className = "pill" + (d.key==="all" ? " active" : "");
+  p.textContent = d.label;
+  p.dataset.key = d.key;
+  p.onclick = ()=>{
+    activeDuration = d.key;
+    [...durationPills.children].forEach(c=>c.classList.remove("active"));
+    p.classList.add("active");
+    render();
+  };
+  durationPills.appendChild(p);
+});
+
+const typePills = document.getElementById("typePills");
+const allTypePill = document.createElement("div");
+allTypePill.className = "pill active";
+allTypePill.textContent = `Toutes (${SESSIONS.length})`;
+allTypePill.onclick = ()=>{
+  activeType = "all";
+  [...typePills.children].forEach(c=>{c.classList.remove("active"); c.style.background=""; c.style.borderColor=""; c.style.color="";});
+  allTypePill.classList.add("active");
+  render();
+};
+typePills.appendChild(allTypePill);
+
+Object.entries(TYPES).forEach(([key, t])=>{
+  const p = document.createElement("div");
+  p.className = "pill";
+  p.textContent = `${t.emoji} ${t.label}`;
+  p.onclick = ()=>{
+    activeType = key;
+    [...typePills.children].forEach(c=>{c.classList.remove("active"); c.style.background=""; c.style.borderColor=""; c.style.color="";});
+    p.classList.add("active");
+    p.style.background = t.color;
+    p.style.borderColor = t.color;
+    p.style.color = "#0d0d0d";
+    render();
+  };
+  typePills.appendChild(p);
+});
+
+document.getElementById("searchInput").addEventListener("input", render);
+document.getElementById("sortSelect").addEventListener("change", render);
+
+function paceFromPct(vma, pct){
+  // pct of VMA -> speed in km/h -> pace min/km
+  const speed = vma * pct/100;
+  const paceMin = 60/speed;
+  const min = Math.floor(paceMin);
+  const sec = Math.round((paceMin-min)*60);
+  return `${min}'${sec.toString().padStart(2,'0')}"`;
+}
+
+function avgIntensity(t){
+  return (TYPES[t].vma[0] + TYPES[t].vma[1]) / 2;
+}
+
+function render(){
+  const vma = parseFloat(document.getElementById("vmaInput").value) || 15;
+  const fcm = parseFloat(document.getElementById("fcmInput").value) || 185;
+  const search = document.getElementById("searchInput").value.toLowerCase().trim();
+  const sort = document.getElementById("sortSelect").value;
+
+  let list = SESSIONS.filter(s=>{
+    if(activeDuration!=="all" && s.duration !== activeDuration) return false;
+    if(activeType!=="all" && s.type !== activeType) return false;
+    if(search && !(s.title.toLowerCase().includes(search) || s.desc.toLowerCase().includes(search) || TYPES[s.type].label.toLowerCase().includes(search))) return false;
+    return true;
+  });
+
+  if(sort==="duration"){
+    list = [...list].sort((a,b)=>a.duration-b.duration);
+  } else if(sort==="intensity"){
+    list = [...list].sort((a,b)=>avgIntensity(a.type)-avgIntensity(b.type));
+  } else if(sort==="intensity-desc"){
+    list = [...list].sort((a,b)=>avgIntensity(b.type)-avgIntensity(a.type));
+  }
+
+  document.getElementById("resultsCount").textContent = `${list.length} séance${list.length!==1?'s':''} trouvée${list.length!==1?'s':''}`;
+
+  const container = document.getElementById("sessionList");
+  const noResults = document.getElementById("noResults");
+  container.innerHTML = "";
+
+  if(list.length===0){
+    noResults.style.display = "block";
+    return;
+  }
+  noResults.style.display = "none";
+
+  list.forEach(s=>{
+    const t = TYPES[s.type];
+    const [vmaLo, vmaHi] = t.vma;
+    const [fcmLo, fcmHi] = t.fcm;
+
+    const paceHi = paceFromPct(vma, vmaLo); // lower %VMA = slower = higher pace
+    const paceLo = paceFromPct(vma, vmaHi); // higher %VMA = faster = lower pace
+    const fcLo = Math.round(fcm * fcmLo/100);
+    const fcHi = Math.round(fcm * fcmHi/100);
+
+    const card = document.createElement("div");
+    card.className = "session-card";
+    card.innerHTML = `
+      <div class="session-icon" style="background:${t.color}22;">${t.emoji}</div>
+      <div class="session-main">
+        <div class="session-title">${s.title}</div>
+        <div class="session-desc">${s.desc}</div>
+        <div class="session-tags">
+          <span class="tag tag-duration">⏱ ${s.duration} MIN</span>
+          <span class="tag tag-type" style="background:${t.color}22;color:${t.color};">${t.emoji} ${t.label.toUpperCase()}</span>
+        </div>
+        <div class="stats-row">
+          <span class="stat stat-allure">Allure cible : ${paceLo} – ${paceHi} /km</span>
+          <span class="stat stat-fc">FC cible : ${fcLo} – ${fcHi} bpm</span>
+          <span class="stat stat-pct">${vmaLo}–${vmaHi}% VMA · ${fcmLo}–${fcmHi}% FCM</span>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
